@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; form-action 'none'">
+<title>Archive review</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="workspace.css">
+</head>
+<body>
+<a class="skip" href="#record">Skip to the record</a>
+<header>
+  <h1>Archive review</h1>
+  <label>Reviewer <input id="reviewer" autocomplete="name"></label>
+  <details class="menu">
+    <summary>Save work</summary>
+    <div>
+      <button type="button" data-export="decisions">Decisions (JSON Lines)</button>
+      <button type="button" data-export="json">Reviewed catalog (JSON)</button>
+      <button type="button" data-export="csv">Reviewed catalog (CSV)</button>
+    </div>
+  </details>
+</header>
+<p id="message" role="status"></p>
+<main>
+  <nav aria-label="Records">
+    <label>Search <input id="search" type="search"></label>
+    <label>Show
+      <select id="filter">
+        <option value="all">All records</option>
+        <option value="needs_review">Needs review</option>
+        <option value="matched">Matched</option>
+        <option value="suggested">Has suggestions</option>
+        <option value="decided">Has decisions</option>
+        <option value="deferred">Deferred</option>
+        <option value="duplicates">Has identical scans</option>
+        <option value="restricted">Restricted</option>
+        <option value="no_rights">No rights decision</option>
+      </select>
+    </label>
+    <label>Collection <select id="collection"><option value="">All collections</option></select></label>
+    <fieldset id="timeline"><legend>Years</legend><div></div></fieldset>
+    <p id="count"></p>
+    <ul id="list"></ul>
+  </nav>
+  <article id="record" tabindex="-1" aria-live="off"></article>
+</main>
+<footer>
+  <details><summary>This run</summary><dl id="summary"></dl><div id="loose"></div></details>
+  <details id="study" hidden><summary>How well do suggestions work?</summary><div></div></details>
+</footer>
+<noscript>This page needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="workspace.js"></script>
+</body>
+</html>

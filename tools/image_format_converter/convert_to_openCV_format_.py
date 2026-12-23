@@ -4,7 +4,7 @@
  *    Author: Anthony Mercadante                             *
  *    Project: image_format_converter                        *
  *    Creation Date: February 23, 2024                       *
- *    Mohawk College Student - Student Number: 000361525     *
+ *    Mohawk College Student                                *
  *                                                           *
  *************************************************************
  

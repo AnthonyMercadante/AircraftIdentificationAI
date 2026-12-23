@@ -15266,3 +15266,10 @@ dataset/images/1984-26-3-Front-1200x1800@300dpi (1).png
 dataset/images/1984-19-51-Front-1200x1800@300dpi.png
 *.png
 *.cache
+
+# Output of the archive command, which can include restricted records
+/demo/
+/run/
+/workspace/
+/reviewed/
+!/docs/images/*.png

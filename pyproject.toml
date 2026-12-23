@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "archive-catalog"
+version = "0.1.0"
+description = "Prepare, check and review a museum photograph catalog without changing the originals"
+requires-python = ">=3.12"
+dependencies = ["openpyxl>=3.1.5,<4", "pillow>=13,<14"]
+
+[project.optional-dependencies]
+ocr = ["rapidocr>=3.10,<4", "onnxruntime>=1.32,<2"]
+vlm = ["archive-catalog[ocr]", "torch>=2.11", "torchvision>=0.26", "transformers>=5.27,<6"]
+
+[dependency-groups]
+dev = ["mypy>=2.5", "pip-audit>=2.10", "pytest>=9.2", "ruff>=0.17", "types-openpyxl"]
+
+[project.scripts]
+archive = "archive_catalog.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/archive_catalog"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+include = ["src/**/*.py", "tests/**/*.py", "scripts/**/*.py", "studies/**/*.py"]
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "RUF", "S", "SIM", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+"src/archive_catalog/fixtures.py" = ["E501", "S311"]
+"src/archive_catalog/pipeline.py" = ["S101"]
+"studies/*" = ["S101", "S311"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["rapidocr.*", "torch.*", "transformers.*"]
+ignore_missing_imports = true

@@ -3,7 +3,7 @@
 # *    Author: Anthony Mercadante                             *
 # *    Project: batch_grayscale_converter tool                *
 # *    Creation Date: February 6, 2024                        *
-# *    Mohawk College Student - Student Number: 000361525     *
+# *    Mohawk College Student                                *
 # *                                                           *
 # *************************************************************
 

@@ -4,7 +4,7 @@
  *    Author: Anthony Mercadante                             *
  *    Project: Aircraft Identification AI                    *
  *    Creation Date: February 19, 2024                       *
- *    Mohawk College Student - Student Number: 000361525     *
+ *    Mohawk College Student                                *
  *                                                           *
  *************************************************************
  

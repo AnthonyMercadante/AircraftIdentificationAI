@@ -20,7 +20,6 @@ Desc: This script matches metadata from the planes Excel sheet to the photos
 
 
 Authors: Nguyen Quoc Nam Tran, Adam Calleja
-IDs: 000876813, 000862779
 School: Mohawk College
 Date Created: February 17th, 2024
 """
