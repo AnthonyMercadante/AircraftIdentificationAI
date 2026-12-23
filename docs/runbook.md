@@ -118,5 +118,7 @@ model is never run.
   complete.
 - **You want a clean start.** Delete the output folder. It holds nothing that cannot be made again,
   as long as saved decisions are kept elsewhere.
+- **A record became restricted.** Run `prepare` and then `workspace` again. Both remove previews that
+  are no longer approved. Copies you already shared are not affected.
 - **Suggestions failed for some scans.** Those records are marked for review, and the stage is tried
   again on the next run.

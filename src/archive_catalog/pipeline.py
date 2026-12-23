@@ -7,8 +7,9 @@ import hashlib
 import io
 import json
 import os
+import re
 from collections import Counter, defaultdict
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -30,14 +31,15 @@ from .rights import APPROVED, Right, decide, load_rights
 from .sources import SourceRow, load_rows
 
 IMAGE_TYPES = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
+# Every stage whose results a stage reads. Leaving one out would hide a change from it.
 DEPENDS: dict[str, tuple[str, ...]] = {
     "inventory": (),
     "metadata": (),
     "rights": (),
     "match": ("inventory", "metadata"),
-    "previews": ("match", "rights"),
+    "previews": ("inventory", "metadata", "rights", "match"),
     "enrichment": ("previews",),
-    "catalog": ("match", "rights", "previews", "enrichment"),
+    "catalog": ("inventory", "metadata", "rights", "match", "previews", "enrichment"),
 }
 STAGES = tuple(DEPENDS)
 Data = dict[str, Any]
@@ -63,6 +65,14 @@ def write_atomic(path: Path, content: str | bytes) -> None:
     temporary = path.with_name(path.name + ".partial")
     temporary.write_bytes(content.encode() if isinstance(content, str) else content)
     os.replace(temporary, path)
+
+
+def remove_old_previews(folder: Path, keep: Iterable[str]) -> None:
+    """Delete generated previews that are no longer listed, such as those of a new restriction."""
+    names = {Path(name).name for name in keep}
+    for path in (folder / "previews").glob("*.jpg"):
+        if re.fullmatch(r"[0-9a-f]{16}-\d+\.jpg", path.name) and path.name not in names:
+            path.unlink()
 
 
 def to_json(value: Any) -> str:
@@ -191,6 +201,8 @@ class Pipeline:
             target = self.config.output / name
             if not self.dry_run and not target.exists():
                 write_atomic(target, self._preview(self.config.scans / match.path))
+        if not self.dry_run:
+            remove_old_previews(self.config.output, made.values())
         return {"previews": made}
 
     def _preview(self, path: Path) -> bytes:
@@ -372,7 +384,6 @@ class Pipeline:
         for name in reversed(STAGES):
             if name in needed:
                 needed.update(DEPENDS[name])
-        # A stage also reads the results its own inputs were built from.
         return needed
 
     def _publish(self, result: Result, digests: dict[str, str]) -> None:
