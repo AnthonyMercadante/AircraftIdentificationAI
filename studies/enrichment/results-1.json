@@ -1,0 +1,78 @@
+{
+  "split": "holdout",
+  "cards": 80,
+  "seed": 2026,
+  "model": "Qwen/Qwen3-VL-2B-Instruct@89644892e4d85e24eaac8bacfd4f463576704203",
+  "valid_model_json": 80,
+  "machine": "Windows",
+  "methods": {
+    "ocr_rules": {
+      "stated": 314,
+      "right": 160,
+      "wrong": 0,
+      "missed": 154,
+      "absent": 86,
+      "abstained": 75,
+      "not_on_card": 0,
+      "fixes_per_card": 2.06,
+      "seconds_per_card": 1.23,
+      "by_style": {
+        "labelled": "96/100",
+        "labels-varied": "68/100",
+        "typed-caption": "37/100",
+        "two-dates": "34/100"
+      }
+    },
+    "model": {
+      "stated": 314,
+      "right": 312,
+      "wrong": 2,
+      "missed": 0,
+      "absent": 86,
+      "abstained": 68,
+      "not_on_card": 4,
+      "fixes_per_card": 0.25,
+      "seconds_per_card": 2.83,
+      "by_style": {
+        "labelled": "97/100",
+        "labels-varied": "97/100",
+        "typed-caption": "94/100",
+        "two-dates": "92/100"
+      }
+    },
+    "model_checked": {
+      "stated": 314,
+      "right": 311,
+      "wrong": 1,
+      "missed": 2,
+      "absent": 86,
+      "abstained": 72,
+      "not_on_card": 0,
+      "fixes_per_card": 0.21,
+      "seconds_per_card": 4.06,
+      "by_style": {
+        "labelled": "99/100",
+        "labels-varied": "97/100",
+        "typed-caption": "94/100",
+        "two-dates": "93/100"
+      }
+    },
+    "rules_then_model": {
+      "stated": 314,
+      "right": 312,
+      "wrong": 1,
+      "missed": 1,
+      "absent": 86,
+      "abstained": 61,
+      "not_on_card": 0,
+      "fixes_per_card": 0.34,
+      "seconds_per_card": 4.06,
+      "by_style": {
+        "labelled": "95/100",
+        "labels-varied": "93/100",
+        "typed-caption": "92/100",
+        "two-dates": "93/100"
+      }
+    }
+  }
+}
