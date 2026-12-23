@@ -293,6 +293,7 @@ class Pipeline:
         record["sources"] = [
             {"reference": row.reference, "number": row.raw_number, "raw": row.raw} for row in linked
         ]
+        record["collections"] = sorted({row.sheet or row.source for row in linked})
         record["leads"] = [
             {"reference": row.reference, "number": row.raw_number, "raw": row.raw}
             for row in leads

@@ -39,6 +39,11 @@ def test_unclear_numbers_are_refused(cell: str) -> None:
         parse_cell(cell)
 
 
+def test_zero_padding_case_and_dashes_are_the_same_number() -> None:
+    (cell,) = parse_cell("1984.026.008A")
+    assert parse_scan_name("1984-26-8a-Front-1200x1800@300dpi").number == cell
+
+
 def test_a_lone_f_is_not_guessed_to_be_a_side() -> None:
     with pytest.raises(AccessionError, match="ambiguous"):
         parse_scan_name("1903.2.7-f-600x400@100dpi")

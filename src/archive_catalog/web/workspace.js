@@ -68,7 +68,9 @@
   function visible(ignoreYear = false) {
     const words = $("search").value.toLowerCase().split(/\s+/).filter(Boolean);
     const test = TESTS[$("filter").value];
+    const group = $("collection").value;
     return records.filter((record) => test(record)
+      && (!group || record.collections.includes(group))
       && (ignoreYear || !year || recordYear(record).slice(0, 3) + "0" === year)
       && words.every((word) => searchable(record).includes(word)));
   }
@@ -274,7 +276,9 @@
   const loose = [...catalog.unassigned_scans.map((item) => `${item.path}: ${item.note}`), ...catalog.unreadable_rows.map((item) => `${item.reference}: ${item.note}`)];
   if (loose.length) $("loose").append(el("h3", {}, "Items without a usable number"), el("ul", {}, ...loose.map((text) => el("li", {}, text))));
   drawStudy();
-  $("search").oninput = $("filter").onchange = drawList;
+  $("collection").append(...[...new Set(records.flatMap((record) => record.collections))].sort()
+    .map((name) => el("option", { value: name }, name)));
+  $("search").oninput = $("filter").onchange = $("collection").onchange = drawList;
   $("reviewer").onchange = store;
   drawList();
   const wanted = decodeURIComponent(location.hash.slice(1));
