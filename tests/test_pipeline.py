@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from openpyxl import load_workbook
 
 from archive_catalog.cli import main
 from archive_catalog.config import ConfigError, load_config
@@ -121,6 +122,37 @@ def test_changed_inputs_and_damaged_results_run_again(config: Path) -> None:
     (config.parent / "scans" / "box-2" / "loose photo.png").unlink()
     status = Pipeline(load_config(config)).run().status
     assert (status["inventory"], status["metadata"]) == ("done", "reused")
+
+
+def edit_row(config: Path, sheet: str, cell: str, value: str) -> None:
+    workbook = load_workbook(config.parent / "catalog.xlsx")
+    workbook[sheet][cell] = value
+    workbook.save(config.parent / "catalog.xlsx")
+
+
+def test_an_edited_row_reaches_the_catalog(config: Path) -> None:
+    Pipeline(load_config(config)).run()
+    edit_row(config, "Box 2", "B3", "Engine stand after repainting")
+    result = Pipeline(load_config(config)).run()
+    assert result.status["catalog"] == "done"
+    assert record(catalog(config), "1903.2.3")["description"] == "Engine stand after repainting"
+
+
+def test_a_new_restriction_withdraws_the_preview(config: Path) -> None:
+    folder = config.parent
+    Pipeline(load_config(config)).run()
+    build_workspace(folder / "run", folder / "workspace")
+    preview = record(catalog(config), "1901.5.8")["scans"][0]["preview"]
+    assert (folder / "workspace" / preview).is_file()
+
+    edit_row(config, "Box 1", "E4", "Personal information")
+    Pipeline(load_config(config)).run()
+    build_workspace(folder / "run", folder / "workspace")
+    withdrawn = record(catalog(config), "1901.5.8")
+    assert withdrawn["rights"]["status"] == "restricted"
+    assert not withdrawn["scans"][0]["preview"] and not withdrawn["scans"][0]["suggestions"]
+    assert not (folder / "workspace" / preview).exists()
+    assert not (folder / "run" / preview).exists()
 
 
 def test_turning_enrichment_off_is_reported_as_skipped(config: Path) -> None:
