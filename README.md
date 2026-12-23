@@ -18,7 +18,7 @@ else to download. Skip the photographs when you clone, because the full reposito
 ```bash
 git clone --filter=blob:none --no-checkout https://github.com/AnthonyMercadante/AircraftIdentificationAI.git
 cd AircraftIdentificationAI
-git sparse-checkout set --no-cone /src/ /tests/ /studies/ /scripts/ /docs/ /pyproject.toml /uv.lock /README.md
+git sparse-checkout set --no-cone /src/ /tests/ /studies/ /scripts/ /docs/ /pyproject.toml /uv.lock /README.md /.gitignore
 git checkout main
 uv run archive demo demo
 ```
